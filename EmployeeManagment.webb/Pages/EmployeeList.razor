@@ -1,0 +1,46 @@
+﻿@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Routing
+@using EmployeeManagement.Models
+@using EmployeeManagment.Webb.Services
+
+
+@page "/employeelist"
+@inherits EmployeeManagment.Webb.Pages.EmployeeListBase
+
+<h3 class="mb-4">Employee List</h3>
+
+@if (Employees == null)
+{
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var employee in Employees)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <img src="@employee.PhotoPath" class="card-img-top" alt="@employee.FirstName" 
+                         style="height: 250px; object-fit: cover;" />
+                    <div class="card-body">
+                        <h5 class="card-title">@employee.FirstName @employee.LastName</h5>
+                        <p class="card-text">
+                            <strong>Email:</strong> @employee.Email<br />
+                            <strong>Department:</strong> @employee.Department?.DepartmentName
+                        </p>
+                        <div class="d-flex justify-content-between">
+                            <a href="@($"employeedetails/{employee.EmployeeId}")" 
+                               class="btn btn-primary btn-sm">View</a>
+                            <a href="@($"editemployee/{employee.EmployeeId}")" 
+                               class="btn btn-warning btn-sm">Edit</a>
+                            <a href="@($"deleteemployee/{employee.EmployeeId}")" 
+                               class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
